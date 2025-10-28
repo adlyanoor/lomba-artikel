@@ -1,0 +1,154 @@
+/* ===== Gaya Umum ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #111;
+  line-height: 1.6;
+}
+
+/* ===== Header ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007BFF;
+  color: white;
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Hamburger Menu ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+.hamburger.open div:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open div:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open div:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ===== Tampilan Konten ===== */
+.section {
+  padding: 40px 20px;
+  border-bottom: 1px solid #ddd;
+  max-width: 1000px;
+  margin: auto;
+  overflow: hidden; /* agar float tidak keluar container */
+}
+
+.section h2 {
+  color: #007BFF;
+  border-bottom: 2px solid #007BFF;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+
+/* ===== Gaya Berita seperti Koran ===== */
+.news-row {
+  overflow: hidden;
+}
+
+.news-row img {
+  float: left; /* gambar di kiri */
+  width: 320px;
+  height: auto;
+  margin: 0 10px 5px 0; /* mepet tapi tetap ada sedikit jarak */
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.news-row.reverse img {
+  float: right; /* gambar di kanan */
+  margin: 0 0 5px 10px;
+}
+
+.news-row p {
+  text-align: justify;
+  font-size: 16px;
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #007BFF;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* ===== Responsif Mobile ===== */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background-color: #001e3f;
+    position: absolute;
+    top: 70px;
+    right: 2px;
+    width: 200px;
+    padding: 20px 10px;
+  }
+
+  nav.active ul {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .news-row img {
+    float: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 10px 0;
+  }
+}
